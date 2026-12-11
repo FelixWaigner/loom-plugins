@@ -1,6 +1,6 @@
 # Hugging Face Research
 
-A Loom plugin for research with papers. Hugging Face's paper index took over Papers with Code in 2025, and it links papers to their code, models, datasets and demos.
+A Loom plugin for research with papers: a research chat, and paper tools for all your agents. Hugging Face's paper index took over Papers with Code in 2025, and it links papers to their code, models, datasets and demos.
 
 ## What you get
 
@@ -12,7 +12,7 @@ A Loom plugin for research with papers. Hugging Face's paper index took over Pap
   - `hf__read_paper`: the full text as Markdown, in parts
   - `hf__search_models`, `hf__search_datasets`: search the Hub by name, task or tag
 - **Skills** the agents load when a task fits: `literature-review`, `paper-to-code` and `model-selection`.
-- **A "Papers" pane** (New… → Papers in a project) for trending and new papers, search, paper details with links, code, models and datasets, and a reading list. From a paper or a search, one click asks an agent to explain the paper, find its code, or write a literature review into `research/<topic>.md`. Loom asks you before it starts the agent.
+- **A Research chat**: in a project, New… → Research chat. Loom starts your own agent (Claude Code, Codex, Antigravity, …) in the project folder and shows it as a chat that knows these tools: ask what's new in a field, what a paper does, where its code and models are, or what to use for a task. Answers come with links to the papers, arXiv and the code.
 
 ## Requirements
 
@@ -20,4 +20,6 @@ A Loom plugin for research with papers. Hugging Face's paper index took over Pap
 - Internet access to huggingface.co.
 - Optional: a Hugging Face read token, under Settings → Plugins → Hugging Face Research. It only raises the rate limits. If you're logged in with `hf auth login`, that token is used.
 
-The pane and the tools only read public data from Hugging Face. Nothing is uploaded.
+The tools only read public data from Hugging Face. Nothing is uploaded. The chat runs on your agent's own account (no extra API key).
+
+The Hugging Face name and logo are trademarks of Hugging Face, Inc. This plugin is not made or endorsed by Hugging Face.

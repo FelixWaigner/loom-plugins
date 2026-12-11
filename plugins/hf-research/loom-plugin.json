@@ -1,10 +1,11 @@
 {
   "id": "hf-research",
   "name": "Hugging Face Research",
-  "version": "0.1.0",
-  "description": "Search, read and follow papers on Hugging Face (the successor of Papers with Code), find their code, models and datasets, and let your agents do literature research.",
+  "version": "0.2.0",
+  "description": "A research chat for machine learning papers on Hugging Face (the successor of Papers with Code): find, read and compare papers with their code, models and datasets.",
   "author": "Felix Waigner",
   "homepage": "https://github.com/FelixWaigner/loom-plugins/tree/main/plugins/hf-research",
+  "icon": "icon.svg",
   "api": 1,
   "settings": [
     {
@@ -17,9 +18,24 @@
   "mcpServers": {
     "hf": {
       "command": "node ${pluginDir}/server/hf-research.mjs",
-      "env": { "HF_TOKEN": "${settings.HF_TOKEN}" }
+      "env": {
+        "HF_TOKEN": "${settings.HF_TOKEN}"
+      }
     }
   },
   "skills": "skills",
-  "pane": { "title": "Papers", "entry": "pane/index.html" }
+  "chats": [
+    {
+      "id": "research",
+      "title": "Research",
+      "description": "Ask about machine learning papers: what is new, what a paper does, where its code and models are, what to use for a task.",
+      "instructions": "chats/research.md",
+      "suggestions": [
+        "What are the trending ML papers this week?",
+        "Find papers and code on efficient long-context attention",
+        "Explain the DeepSeek-R1 paper",
+        "Which open model should I use for German speech recognition?"
+      ]
+    }
+  ]
 }
