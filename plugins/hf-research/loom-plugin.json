@@ -1,7 +1,7 @@
 {
   "id": "hf-research",
   "name": "Hugging Face Research",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "A research chat for machine learning papers on Hugging Face (the successor of Papers with Code): find, read and compare papers with their code, models and datasets.",
   "author": "Felix Waigner",
   "homepage": "https://github.com/FelixWaigner/loom-plugins/tree/main/plugins/hf-research",

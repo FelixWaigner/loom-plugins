@@ -22,4 +22,4 @@ A Loom plugin for research with papers: a research chat, and paper tools for all
 
 The tools only read public data from Hugging Face. Nothing is uploaded. The chat runs on your agent's own account (no extra API key).
 
-The Hugging Face name and logo are trademarks of Hugging Face, Inc. This plugin is not made or endorsed by Hugging Face.
+The Hugging Face name is a trademark of Hugging Face, Inc. This plugin is not made or endorsed by Hugging Face.

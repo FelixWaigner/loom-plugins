@@ -32,4 +32,4 @@ The budget is counted on this Mac (in `~/.cache/loom-ml-lab/spend.json`), for jo
 
 Looking at datasets needs none of these and no account.
 
-The Hugging Face name and logo are trademarks of Hugging Face, Inc. This plugin is not made or endorsed by Hugging Face.
+The Hugging Face name is a trademark of Hugging Face, Inc. This plugin is not made or endorsed by Hugging Face.
