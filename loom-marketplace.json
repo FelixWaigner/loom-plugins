@@ -1,4 +1,13 @@
 {
   "name": "Loom plugins",
-  "plugins": []
+  "plugins": [
+    {
+      "id": "hf-research",
+      "name": "Hugging Face Research",
+      "version": "0.1.0",
+      "description": "Search, read and follow papers on Hugging Face (the successor of Papers with Code), find their code, models and datasets, and let your agents do literature research.",
+      "author": "Felix Waigner",
+      "source": "./plugins/hf-research"
+    }
+  ]
 }

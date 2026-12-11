@@ -1,0 +1,25 @@
+{
+  "id": "hf-research",
+  "name": "Hugging Face Research",
+  "version": "0.1.0",
+  "description": "Search, read and follow papers on Hugging Face (the successor of Papers with Code), find their code, models and datasets, and let your agents do literature research.",
+  "author": "Felix Waigner",
+  "homepage": "https://github.com/FelixWaigner/loom-plugins/tree/main/plugins/hf-research",
+  "api": 1,
+  "settings": [
+    {
+      "key": "HF_TOKEN",
+      "label": "Hugging Face token (optional)",
+      "description": "A read token from huggingface.co/settings/tokens raises Hugging Face’s rate limits. Without one, the plugin uses the token of `hf auth login` if there is one, else searches anonymously.",
+      "secret": true
+    }
+  ],
+  "mcpServers": {
+    "hf": {
+      "command": "node ${pluginDir}/server/hf-research.mjs",
+      "env": { "HF_TOKEN": "${settings.HF_TOKEN}" }
+    }
+  },
+  "skills": "skills",
+  "pane": { "title": "Papers", "entry": "pane/index.html" }
+}
