@@ -4,10 +4,18 @@
     {
       "id": "hf-research",
       "name": "Hugging Face Research",
-      "version": "0.1.0",
-      "description": "Search, read and follow papers on Hugging Face (the successor of Papers with Code), find their code, models and datasets, and let your agents do literature research.",
+      "version": "0.2.0",
+      "description": "A research chat for machine learning papers on Hugging Face (the successor of Papers with Code): find, read and compare papers with their code, models and datasets.",
       "author": "Felix Waigner",
       "source": "./plugins/hf-research"
+    },
+    {
+      "id": "ml-lab",
+      "name": "ML Lab",
+      "version": "0.1.0",
+      "description": "A machine learning chat that does the work: looks at datasets on the Hugging Face Hub, writes training and evaluation scripts, tries them locally and runs them on cloud GPUs as Hugging Face Jobs, within a daily budget you set.",
+      "author": "Felix Waigner",
+      "source": "./plugins/ml-lab"
     }
   ]
 }
