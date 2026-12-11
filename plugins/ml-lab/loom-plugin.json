@@ -1,0 +1,45 @@
+{
+  "id": "ml-lab",
+  "name": "ML Lab",
+  "version": "0.1.0",
+  "description": "A machine learning chat that does the work: looks at datasets on the Hugging Face Hub, writes training and evaluation scripts, tries them locally and runs them on cloud GPUs as Hugging Face Jobs, within a daily budget you set.",
+  "author": "Felix Waigner",
+  "homepage": "https://github.com/FelixWaigner/loom-plugins/tree/main/plugins/ml-lab",
+  "icon": "icon.svg",
+  "api": 1,
+  "settings": [
+    {
+      "key": "DAILY_BUDGET_USD",
+      "label": "Daily budget for cloud jobs (USD)",
+      "description": "Hugging Face Jobs are billed to your Hugging Face account. Agents may only start jobs whose worst case (price × timeout) fits what is left of this budget today. Empty or 0: no cloud jobs.",
+      "secret": false
+    },
+    {
+      "key": "HF_TOKEN",
+      "label": "Hugging Face token (optional)",
+      "description": "A token with write access from huggingface.co/settings/tokens, for jobs and for pushing results to the Hub. Without one, the token of `hf auth login` is used.",
+      "secret": true
+    }
+  ],
+  "mcpServers": {
+    "ml": {
+      "command": "node ${pluginDir}/server/ml-lab.mjs",
+      "env": { "HF_TOKEN": "${settings.HF_TOKEN}", "DAILY_BUDGET_USD": "${settings.DAILY_BUDGET_USD}" }
+    }
+  },
+  "skills": "skills",
+  "chats": [
+    {
+      "id": "ml-lab",
+      "title": "ML Lab",
+      "description": "Tell it what you want to train or evaluate. It checks the data, writes the scripts, tries them locally and runs them on cloud GPUs within your daily budget, asking you before anything costs money.",
+      "instructions": "chats/ml-lab.md",
+      "suggestions": [
+        "Fine-tune a small model to classify the sentiment of German product reviews",
+        "Look at the dataset stanfordnlp/imdb: is it good for training?",
+        "Which GPU do I need to fine-tune a 7B model with LoRA, and what does it cost?",
+        "Show my cloud jobs and how they are doing"
+      ]
+    }
+  ]
+}
