@@ -1,11 +1,11 @@
 // Offline checks of the MCP server: the handshake, the tool list, and input
-// it must refuse without asking Hugging Face. Run: node --test plugins/ml-lab/test/*.test.mjs
+// it must refuse without asking Hugging Face. Run: node --test plugins/hugging-face-hub/test/*.test.mjs
 import { strict as assert } from 'node:assert'
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 
-const SERVER = fileURLToPath(new URL('../server/hf-research.mjs', import.meta.url))
+const SERVER = fileURLToPath(new URL('../server/papers.mjs', import.meta.url))
 
 function session() {
   const child = spawn(process.execPath, [SERVER], { env: { ...process.env, HF_ENDPOINT: 'http://127.0.0.1:9' } })
@@ -33,7 +33,7 @@ test('handshake and tools', async () => {
   const s = session()
   try {
     const init = await s.ask('initialize', { protocolVersion: '2025-06-18' })
-    assert.equal(init.result.serverInfo.name, 'hf-research')
+    assert.equal(init.result.serverInfo.name, 'hugging-face-papers')
     const list = await s.ask('tools/list')
     assert.deepEqual(
       list.result.tools.map((t) => t.name),

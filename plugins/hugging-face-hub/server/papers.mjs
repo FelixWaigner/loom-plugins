@@ -34,7 +34,7 @@ async function get(path, { text = false } = {}) {
   let res
   try {
     res = await fetch(`${HUB}${path}`, {
-      headers: { ...(t ? { authorization: `Bearer ${t}` } : {}), 'user-agent': `loom-hf-research/${VERSION}` },
+      headers: { ...(t ? { authorization: `Bearer ${t}` } : {}), 'user-agent': `loom-hugging-face-hub/${VERSION}` },
       signal: AbortSignal.timeout(TIMEOUT_MS)
     })
   } catch (e) {
@@ -288,7 +288,7 @@ async function handle(msg) {
       return reply({
         protocolVersion: typeof params.protocolVersion === 'string' ? params.protocolVersion : '2025-06-18',
         capabilities: { tools: {} },
-        serverInfo: { name: 'hf-research', version: VERSION },
+        serverInfo: { name: 'hugging-face-papers', version: VERSION },
         instructions:
           'Papers, code, models and datasets on Hugging Face. Find papers with search_papers (several phrasings) or trending_papers, read them with paper and read_paper, and find implementations with paper_artifacts, search_models and search_datasets. Cite papers by arXiv id with their links.'
       })

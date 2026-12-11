@@ -1,10 +1,10 @@
 {
-  "id": "ml-lab",
+  "id": "hugging-face-hub",
   "name": "Hugging Face Hub",
   "version": "0.2.0",
   "description": "A machine learning chat on Hugging Face: finds and reads papers with their code, models and datasets, looks at datasets on the Hub, writes training and evaluation scripts, tries them locally and runs them on cloud GPUs as Hugging Face Jobs, within a daily budget you set.",
   "author": "Felix Waigner",
-  "homepage": "https://github.com/FelixWaigner/loom-plugins/tree/main/plugins/ml-lab",
+  "homepage": "https://github.com/FelixWaigner/loom-plugins/tree/main/plugins/hugging-face-hub",
   "icon": "icon.svg",
   "api": 1,
   "settings": [
@@ -23,21 +23,21 @@
   ],
   "mcpServers": {
     "ml": {
-      "command": "node ${pluginDir}/server/ml-lab.mjs",
+      "command": "node ${pluginDir}/server/hub.mjs",
       "env": { "HF_TOKEN": "${settings.HF_TOKEN}", "DAILY_BUDGET_USD": "${settings.DAILY_BUDGET_USD}" }
     },
     "hf": {
-      "command": "node ${pluginDir}/server/hf-research.mjs",
+      "command": "node ${pluginDir}/server/papers.mjs",
       "env": { "HF_TOKEN": "${settings.HF_TOKEN}" }
     }
   },
   "skills": "skills",
   "chats": [
     {
-      "id": "ml-lab",
+      "id": "hugging-face-hub",
       "title": "Hugging Face Hub",
       "description": "Ask about papers and models, or tell it what you want to train or evaluate. It finds the research, checks the data, writes the scripts, tries them locally and runs them on cloud GPUs within your daily budget, asking you before anything costs money.",
-      "instructions": "chats/ml-lab.md",
+      "instructions": "chats/hugging-face-hub.md",
       "suggestions": [
         "What are the trending ML papers this week?",
         "Which open model should I use for German speech recognition?",

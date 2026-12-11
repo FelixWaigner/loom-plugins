@@ -1,5 +1,5 @@
 // The Hugging Face Hub server against a stand-in for Hugging Face and a stand-in `hf`
-// CLI: no network, no account, no cost. Run: node --test plugins/ml-lab/test/*.test.mjs
+// CLI: no network, no account, no cost. Run: node --test plugins/hugging-face-hub/test/*.test.mjs
 import { strict as assert } from 'node:assert'
 import { spawn } from 'node:child_process'
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -9,8 +9,8 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { after, before, test } from 'node:test'
 
-const SERVER = fileURLToPath(new URL('../server/ml-lab.mjs', import.meta.url))
-const dir = mkdtempSync(join(tmpdir(), 'ml-lab-'))
+const SERVER = fileURLToPath(new URL('../server/hub.mjs', import.meta.url))
+const dir = mkdtempSync(join(tmpdir(), 'hugging-face-hub-'))
 const project = join(dir, 'project')
 let hub
 let base
@@ -19,7 +19,7 @@ const JOB = (id, stage, runningSecs) => ({
   id,
   createdAt: '2026-12-11T10:00:00Z',
   flavor: 't4-small',
-  labels: { name: 'train', 'loom-ml-lab': '' },
+  labels: { name: 'train', 'loom-hugging-face-hub': '' },
   owner: { id: 'u', name: 'alice', type: 'user' },
   status: { stage },
   ...(runningSecs !== undefined ? { durations: { runningSecs } } : {})
@@ -85,7 +85,7 @@ after(() => {
 function session(env = {}) {
   const child = spawn(process.execPath, [SERVER], {
     cwd: project,
-    env: { ...process.env, HF_ENDPOINT: base, ML_LAB_VIEWER: base, ML_LAB_HF_CLI: join(dir, 'hf'), ML_LAB_STATE_DIR: join(dir, 'state'), HF_TOKEN: 'hf_test', HF_HOME: join(dir, 'nohome'), ...env }
+    env: { ...process.env, HF_ENDPOINT: base, LOOM_HF_HUB_VIEWER: base, LOOM_HF_HUB_HF_CLI: join(dir, 'hf'), LOOM_HF_HUB_STATE_DIR: join(dir, 'state'), HF_TOKEN: 'hf_test', HF_HOME: join(dir, 'nohome'), ...env }
   })
   const waiting = new Map()
   let buf = ''

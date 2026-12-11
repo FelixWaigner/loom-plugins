@@ -17,12 +17,12 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { createInterface } from 'node:readline'
 
 const HUB = (process.env.HF_ENDPOINT || 'https://huggingface.co').replace(/\/+$/, '')
-const VIEWER = (process.env.ML_LAB_VIEWER || 'https://datasets-server.huggingface.co').replace(/\/+$/, '')
-const HF_CLI = process.env.ML_LAB_HF_CLI || 'hf'
+const VIEWER = (process.env.LOOM_HF_HUB_VIEWER || 'https://datasets-server.huggingface.co').replace(/\/+$/, '')
+const HF_CLI = process.env.LOOM_HF_HUB_HF_CLI || 'hf'
 const VERSION = '0.1.0'
 const TIMEOUT_MS = 30_000
 const MAX_JOB_SECONDS = 48 * 3600
-const JOB_LABEL = 'loom-ml-lab'
+const JOB_LABEL = 'loom-hugging-face-hub'
 const SETTINGS_HINT = 'Settings → Plugins → Hugging Face Hub'
 
 function token() {
@@ -43,7 +43,7 @@ async function request(url, { method = 'GET', auth = true, text = false, timeout
   try {
     res = await fetch(url, {
       method,
-      headers: { ...(t ? { authorization: `Bearer ${t}` } : {}), 'user-agent': `loom-ml-lab/${VERSION}` },
+      headers: { ...(t ? { authorization: `Bearer ${t}` } : {}), 'user-agent': `loom-hugging-face-hub/${VERSION}` },
       signal: AbortSignal.timeout(timeout)
     })
   } catch (e) {
@@ -260,7 +260,7 @@ const datasetTools = [
 
 // ---------------------------------------------------------------- budget
 
-const STATE_FILE = join(process.env.ML_LAB_STATE_DIR || join(homedir(), '.cache', 'loom-ml-lab'), 'spend.json')
+const STATE_FILE = join(process.env.LOOM_HF_HUB_STATE_DIR || join(homedir(), '.cache', 'loom-hugging-face-hub'), 'spend.json')
 
 function readLedger() {
   try {
@@ -329,7 +329,7 @@ function parseDuration(v) {
 let whoami = null
 
 async function namespace() {
-  if (process.env.ML_LAB_NAMESPACE?.trim()) return process.env.ML_LAB_NAMESPACE.trim()
+  if (process.env.LOOM_HF_HUB_NAMESPACE?.trim()) return process.env.LOOM_HF_HUB_NAMESPACE.trim()
   if (whoami) return whoami
   if (!token()) throw new UserError(`Jobs need a Hugging Face account: log in with \`hf auth login\`, or add a token under ${SETTINGS_HINT}.`)
   const me = await request(`${HUB}/api/whoami-v2`)
@@ -451,7 +451,7 @@ const jobTools = [
         .replace(/[^\w.-]+/g, '-')
         .slice(0, 60)
       const cli = ['jobs', 'uv', 'run', '--detach', '--format', 'json', '--flavor', flavor, '--timeout', `${seconds}s`, '--name', jobName, '--label', JOB_LABEL]
-      if (process.env.ML_LAB_NAMESPACE?.trim()) cli.push('--namespace', process.env.ML_LAB_NAMESPACE.trim())
+      if (process.env.LOOM_HF_HUB_NAMESPACE?.trim()) cli.push('--namespace', process.env.LOOM_HF_HUB_NAMESPACE.trim())
       for (const d of Array.isArray(dependencies) ? dependencies : []) cli.push('--with', String(d))
       for (const [k, v] of Object.entries(env && typeof env === 'object' ? env : {})) {
         if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(k) || k === 'HF_TOKEN') continue
@@ -579,7 +579,7 @@ async function handle(msg) {
       return reply({
         protocolVersion: typeof params.protocolVersion === 'string' ? params.protocolVersion : '2025-06-18',
         capabilities: { tools: {} },
-        serverInfo: { name: 'ml-lab', version: VERSION },
+        serverInfo: { name: 'hugging-face-hub', version: VERSION },
         instructions:
           'Datasets on the Hugging Face Hub (dataset_overview, dataset_rows, dataset_stats, dataset_search) and Hugging Face Jobs for training on cloud GPUs (job_hardware, run_job, list_jobs, job_status, job_logs, cancel_job). Jobs cost the user money and are limited by the daily budget they set; price a job with run_job dry_run first.'
       })

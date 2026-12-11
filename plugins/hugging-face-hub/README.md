@@ -28,7 +28,7 @@ Hugging Face Jobs are billed to your Hugging Face account by the minute (a T4 GP
 - Every job needs a timeout, and its worst case (price × timeout) must fit what's left of today's budget. When a job ends, its real cost counts instead.
 - The chat tells you hardware, timeout and worst-case cost and waits for your yes before it starts a job.
 
-The budget is counted on this Mac (in `~/.cache/loom-ml-lab/spend.json`), for jobs started through this plugin. Jobs you start elsewhere don't count against it, and Hugging Face's own billing is what you actually pay.
+The budget is counted on this Mac (in `~/.cache/loom-hugging-face-hub/spend.json`), for jobs started through this plugin. Jobs you start elsewhere don't count against it, and Hugging Face's own billing is what you actually pay.
 
 ## Requirements
 

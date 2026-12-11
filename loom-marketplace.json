@@ -2,12 +2,12 @@
   "name": "Loom plugins",
   "plugins": [
     {
-      "id": "ml-lab",
+      "id": "hugging-face-hub",
       "name": "Hugging Face Hub",
       "version": "0.2.0",
       "description": "A machine learning chat on Hugging Face: finds and reads papers with their code, models and datasets, looks at datasets on the Hub, writes training and evaluation scripts, tries them locally and runs them on cloud GPUs as Hugging Face Jobs, within a daily budget you set.",
       "author": "Felix Waigner",
-      "source": "./plugins/ml-lab"
+      "source": "./plugins/hugging-face-hub"
     }
   ]
 }
