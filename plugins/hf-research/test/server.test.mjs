@@ -1,5 +1,5 @@
 // Offline checks of the MCP server: the handshake, the tool list, and input
-// it must refuse without asking Hugging Face. Run: node --test plugins/hf-research/test
+// it must refuse without asking Hugging Face. Run: node --test plugins/hf-research/test/*.test.mjs
 import { strict as assert } from 'node:assert'
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
