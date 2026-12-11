@@ -3,7 +3,7 @@
 Plugins for [Loom](https://github.com/FelixWaigner/loom): chats with your own agent for a special job, and MCP servers and skills for every agent Loom starts.
 
 - **Hugging Face Research** (`plugins/hf-research`): a research chat for machine learning papers, with their code, models and datasets.
-- **ML Lab** (`plugins/ml-lab`): a machine learning chat that checks data, writes training scripts and runs them on cloud GPUs (Hugging Face Jobs) within a daily budget you set.
+- **Hugging Face Hub** (`plugins/ml-lab`): a machine learning chat that checks data, writes training scripts and runs them on cloud GPUs (Hugging Face Jobs) within a daily budget you set.
 
 ## Install
 

@@ -1,4 +1,4 @@
-// The ML Lab server against a stand-in for Hugging Face and a stand-in `hf`
+// The Hugging Face Hub server against a stand-in for Hugging Face and a stand-in `hf`
 // CLI: no network, no account, no cost. Run: node --test plugins/ml-lab/test/*.test.mjs
 import { strict as assert } from 'node:assert'
 import { spawn } from 'node:child_process'

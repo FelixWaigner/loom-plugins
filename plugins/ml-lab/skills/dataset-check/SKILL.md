@@ -5,7 +5,7 @@ description: Check a dataset before training on it (size, splits, columns, label
 
 # Checking a dataset
 
-Use the ML Lab tools (`ml__dataset_overview`, `ml__dataset_rows`, `ml__dataset_stats`, `ml__dataset_search`); they read the Hub's dataset viewer, so nothing is downloaded. For files in the project, load them with pandas or `datasets` in a small script instead.
+Use the Hugging Face Hub tools (`ml__dataset_overview`, `ml__dataset_rows`, `ml__dataset_stats`, `ml__dataset_search`); they read the Hub's dataset viewer, so nothing is downloaded. For files in the project, load them with pandas or `datasets` in a small script instead.
 
 1. **Overview** (`dataset_overview`): configs and splits with sizes, columns and types, class names, licence, gated or not. Is there a test split? If not, plan one (and keep it fixed).
 2. **Examples** (`dataset_rows`): read 10–20 rows from different offsets. Do inputs and labels make sense? Language, length, formatting, HTML or boilerplate, truncated texts?

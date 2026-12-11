@@ -1,7 +1,7 @@
 {
   "id": "ml-lab",
-  "name": "ML Lab",
-  "version": "0.1.5",
+  "name": "Hugging Face Hub",
+  "version": "0.1.6",
   "description": "A machine learning chat that does the work: looks at datasets on the Hugging Face Hub, writes training and evaluation scripts, tries them locally and runs them on cloud GPUs as Hugging Face Jobs, within a daily budget you set.",
   "author": "Felix Waigner",
   "homepage": "https://github.com/FelixWaigner/loom-plugins/tree/main/plugins/ml-lab",
@@ -31,7 +31,7 @@
   "chats": [
     {
       "id": "ml-lab",
-      "title": "ML Lab",
+      "title": "Hugging Face Hub",
       "description": "Tell it what you want to train or evaluate. It checks the data, writes the scripts, tries them locally and runs them on cloud GPUs within your daily budget, asking you before anything costs money.",
       "instructions": "chats/ml-lab.md",
       "suggestions": [

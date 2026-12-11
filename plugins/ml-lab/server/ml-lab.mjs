@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// MCP server of the "ML Lab" Loom plugin: look at datasets on the Hugging
+// MCP server of the "Hugging Face Hub" Loom plugin: look at datasets on the Hugging
 // Face Hub without downloading them, and run training or evaluation scripts
 // as Hugging Face Jobs (cloud CPUs and GPUs) within a daily budget the user
 // set. Talks MCP over stdio (one JSON message per line) and needs Node 18 or
@@ -23,7 +23,7 @@ const VERSION = '0.1.0'
 const TIMEOUT_MS = 30_000
 const MAX_JOB_SECONDS = 48 * 3600
 const JOB_LABEL = 'loom-ml-lab'
-const SETTINGS_HINT = 'Settings → Plugins → ML Lab'
+const SETTINGS_HINT = 'Settings → Plugins → Hugging Face Hub'
 
 function token() {
   if (process.env.HF_TOKEN) return process.env.HF_TOKEN.trim()
