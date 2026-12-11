@@ -1,8 +1,8 @@
 {
   "id": "ml-lab",
   "name": "Hugging Face Hub",
-  "version": "0.1.6",
-  "description": "A machine learning chat that does the work: looks at datasets on the Hugging Face Hub, writes training and evaluation scripts, tries them locally and runs them on cloud GPUs as Hugging Face Jobs, within a daily budget you set.",
+  "version": "0.2.0",
+  "description": "A machine learning chat on Hugging Face: finds and reads papers with their code, models and datasets, looks at datasets on the Hub, writes training and evaluation scripts, tries them locally and runs them on cloud GPUs as Hugging Face Jobs, within a daily budget you set.",
   "author": "Felix Waigner",
   "homepage": "https://github.com/FelixWaigner/loom-plugins/tree/main/plugins/ml-lab",
   "icon": "icon.svg",
@@ -17,7 +17,7 @@
     {
       "key": "HF_TOKEN",
       "label": "Hugging Face token (optional)",
-      "description": "A token with write access from huggingface.co/settings/tokens, for jobs and for pushing results to the Hub. Without one, the token of `hf auth login` is used.",
+      "description": "A token from huggingface.co/settings/tokens. A read token raises the rate limits of paper and model search; jobs and pushing results to the Hub need write access. Without one, the token of `hf auth login` is used, else papers and models are searched anonymously.",
       "secret": true
     }
   ],
@@ -25,6 +25,10 @@
     "ml": {
       "command": "node ${pluginDir}/server/ml-lab.mjs",
       "env": { "HF_TOKEN": "${settings.HF_TOKEN}", "DAILY_BUDGET_USD": "${settings.DAILY_BUDGET_USD}" }
+    },
+    "hf": {
+      "command": "node ${pluginDir}/server/hf-research.mjs",
+      "env": { "HF_TOKEN": "${settings.HF_TOKEN}" }
     }
   },
   "skills": "skills",
@@ -32,12 +36,13 @@
     {
       "id": "ml-lab",
       "title": "Hugging Face Hub",
-      "description": "Tell it what you want to train or evaluate. It checks the data, writes the scripts, tries them locally and runs them on cloud GPUs within your daily budget, asking you before anything costs money.",
+      "description": "Ask about papers and models, or tell it what you want to train or evaluate. It finds the research, checks the data, writes the scripts, tries them locally and runs them on cloud GPUs within your daily budget, asking you before anything costs money.",
       "instructions": "chats/ml-lab.md",
       "suggestions": [
+        "What are the trending ML papers this week?",
+        "Which open model should I use for German speech recognition?",
         "Fine-tune a small model to classify the sentiment of German product reviews",
         "Look at the dataset stanfordnlp/imdb: is it good for training?",
-        "Which GPU do I need to fine-tune a 7B model with LoRA, and what does it cost?",
         "Show my cloud jobs and how they are doing"
       ]
     }

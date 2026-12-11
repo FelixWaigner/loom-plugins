@@ -5,7 +5,7 @@ description: Research what is known about a topic from papers on Hugging Face (p
 
 # Literature review
 
-You have the `hf__*` tools of the Hugging Face Research plugin (in Claude Code they are named `mcp__loom__hf__*`). Hugging Face's paper index took over Papers with Code: it links papers to their code, models and datasets.
+You have the `hf__*` tools of the Hugging Face Hub plugin (in Claude Code they are named `mcp__loom__hf__*`). Hugging Face's paper index took over Papers with Code: it links papers to their code, models and datasets.
 
 ## 1. Pin down the question
 

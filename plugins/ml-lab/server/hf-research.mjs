@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// MCP server of the "Hugging Face Research" Loom plugin: papers on the
+// Paper MCP server of the "Hugging Face Hub" Loom plugin: papers on the
 // Hugging Face Hub (which took over Papers with Code), their code, models and
 // datasets, and model/dataset search. Talks MCP over stdio (one JSON message
 // per line) and needs nothing but Node 18 or newer.
@@ -41,8 +41,8 @@ async function get(path, { text = false } = {}) {
     throw new UserError(`Couldn’t reach Hugging Face (${e.name === 'TimeoutError' ? 'no answer within 30 s' : e.message}). Check the internet connection.`)
   }
   if (res.status === 404) return null
-  if (res.status === 429) throw new UserError('Hugging Face says: too many requests. Wait a minute, or add a token in Loom under Settings → Plugins → Hugging Face Research.')
-  if (res.status === 401) throw new UserError('Hugging Face refused the token. Check it under Settings → Plugins → Hugging Face Research, or remove it to search anonymously.')
+  if (res.status === 429) throw new UserError('Hugging Face says: too many requests. Wait a minute, or add a token in Loom under Settings → Plugins → Hugging Face Hub.')
+  if (res.status === 401) throw new UserError('Hugging Face refused the token. Check it under Settings → Plugins → Hugging Face Hub, or remove it to search anonymously.')
   if (!res.ok) throw new UserError(`Hugging Face answered ${res.status} for ${path.split('?')[0]}.`)
   return text ? res.text() : res.json()
 }

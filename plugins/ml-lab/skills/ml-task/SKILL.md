@@ -5,7 +5,7 @@ description: The whole workflow for a machine learning task in this project (tra
 
 # An ML task, end to end
 
-Tools: the `ml__*` tools of the Hugging Face Hub plugin (in Claude Code `mcp__loom__ml__*`), and the `hf__*` tools if the Hugging Face Research plugin is installed.
+Tools: the `ml__*` tools of the Hugging Face Hub plugin (in Claude Code `mcp__loom__ml__*`), and its `hf__*` tools for papers, models and datasets (`mcp__loom__hf__*`).
 
 ## 1. Pin down the goal
 - Task (e.g. text classification, instruction tuning, ASR), input and output, language.

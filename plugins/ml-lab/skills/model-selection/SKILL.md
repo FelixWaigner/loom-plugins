@@ -5,7 +5,7 @@ description: Choose a model or dataset from the Hugging Face Hub for a task (e.g
 
 # Choosing a model or dataset
 
-You have the `hf__*` tools of the Hugging Face Research plugin (in Claude Code: `mcp__loom__hf__*`).
+You have the `hf__*` tools of the Hugging Face Hub plugin (in Claude Code: `mcp__loom__hf__*`).
 
 ## 1. Requirements first
 

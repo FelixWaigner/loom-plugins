@@ -2,18 +2,10 @@
   "name": "Loom plugins",
   "plugins": [
     {
-      "id": "hf-research",
-      "name": "Hugging Face Research",
-      "version": "0.2.5",
-      "description": "A research chat for machine learning papers on Hugging Face (the successor of Papers with Code): find, read and compare papers with their code, models and datasets.",
-      "author": "Felix Waigner",
-      "source": "./plugins/hf-research"
-    },
-    {
       "id": "ml-lab",
       "name": "Hugging Face Hub",
-      "version": "0.1.6",
-      "description": "A machine learning chat that does the work: looks at datasets on the Hugging Face Hub, writes training and evaluation scripts, tries them locally and runs them on cloud GPUs as Hugging Face Jobs, within a daily budget you set.",
+      "version": "0.2.0",
+      "description": "A machine learning chat on Hugging Face: finds and reads papers with their code, models and datasets, looks at datasets on the Hub, writes training and evaluation scripts, tries them locally and runs them on cloud GPUs as Hugging Face Jobs, within a daily budget you set.",
       "author": "Felix Waigner",
       "source": "./plugins/ml-lab"
     }

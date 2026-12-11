@@ -5,7 +5,7 @@ description: Find and evaluate the implementation of a paper (official code, che
 
 # From paper to code
 
-You have the `hf__*` tools of the Hugging Face Research plugin (in Claude Code: `mcp__loom__hf__*`).
+You have the `hf__*` tools of the Hugging Face Hub plugin (in Claude Code: `mcp__loom__hf__*`).
 
 ## 1. Identify the paper
 
